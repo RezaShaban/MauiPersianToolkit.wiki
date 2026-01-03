@@ -69,9 +69,9 @@ Console.WriteLine($"Today: {persianDate}, Number: {persianNumber}");
 ## 📘 Next Steps
 
 * [Getting Started](./Getting-Started) → Learn how to install and setup quickly
-* [Features Overview](./Getting-Started#Features-Overview) → Explore all toolkit features
-* [Feedback & Community](./Getting-Started#Feedback-and-Community) → Share your suggestions and ideas
-* [Examples & Use Cases](./Getting-Started#Examples-and-Use-Cases) → See practical usage
+* [Features Overview](./Features-Overview) → Explore all toolkit features
+* [Feedback & Community](./Feedback-and-Community) → Share your suggestions and ideas
+* [Examples & Use Cases](./Examples-and-Use-Cases) → See practical usage
 
 ---
 
