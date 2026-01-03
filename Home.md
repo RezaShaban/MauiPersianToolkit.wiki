@@ -68,10 +68,10 @@ Console.WriteLine($"Today: {persianDate}, Number: {persianNumber}");
 
 ## 📘 Next Steps
 
-* [[Getting Started](https://chatgpt.com/c/Getting_Started)](./Getting_Started) → Learn how to install and setup quickly
-* [[Features Overview](https://chatgpt.com/c/Features_Overview)](./Features_Overview) → Explore all toolkit features
-* [[Feedback & Community](https://chatgpt.com/c/Feedback_and_Community)](./Feedback_and_Community) → Share your suggestions and ideas
-* [[Examples & Use Cases](https://chatgpt.com/c/Examples_and_Use_Cases)](./Examples_and_Use_Cases) → See practical usage
+* [Getting Started](../Getting_Started) → Learn how to install and setup quickly
+* [Features Overview](../Features_Overview) → Explore all toolkit features
+* [Feedback & Community](../Feedback_and_Community) → Share your suggestions and ideas
+* [Examples & Use Cases](../Examples_and_Use_Cases) → See practical usage
 
 ---
 
