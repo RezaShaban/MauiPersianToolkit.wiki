@@ -100,13 +100,3 @@ Console.WriteLine($"Today: {persianDate}, Number: {persianNumber}");
 ---
 
 ✅ **Tip:** Bookmark this page for quick reference on **API, examples, and feature highlights**.
-
----
-
-اگر بخوای، می‌تونم **نسخه دوم Home** هم آماده کنم که:
-
-* **دو زبانه (EN + FA)** باشه
-* با Emoji و Bullet بیشتر جذاب‌تر باشه
-* و کاملاً برای GitHub Wiki **ویترین حرفه‌ای** بسازه
-
-میخوای برات بسازم؟
