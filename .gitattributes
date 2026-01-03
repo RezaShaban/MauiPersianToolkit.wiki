@@ -1,0 +1,20 @@
+# Force UTF-8 encoding for all markdown files
+*.md text eol=lf encoding=UTF-8
+
+# Specific files
+Home.md text eol=lf encoding=UTF-8
+Getting-Started.md text eol=lf encoding=UTF-8
+Features-Overview.md text eol=lf encoding=UTF-8
+Installation-and-Setup.md text eol=lf encoding=UTF-8
+Examples-and-Use-Cases.md text eol=lf encoding=UTF-8
+FAQ.md text eol=lf encoding=UTF-8
+Feedback-and-Community.md text eol=lf encoding=UTF-8
+Roadmap.md text eol=lf encoding=UTF-8
+INDEX.md text eol=lf encoding=UTF-8
+WIKI-STRUCTURE-SUMMARY.md text eol=lf encoding=UTF-8
+ENCODING-FIX-SUMMARY.md text eol=lf encoding=UTF-8
+_Sidebar.md text eol=lf encoding=UTF-8
+_Footer.md text eol=lf encoding=UTF-8
+
+# Git will handle Persian characters correctly
+* text=auto
