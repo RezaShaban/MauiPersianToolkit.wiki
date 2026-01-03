@@ -1,108 +1,69 @@
-# 🚀 Getting Started with MauiPersianToolkit
+# 🚀 Getting Started with MauiPersianToolkit v2.0.7
 
-Follow these steps to quickly integrate MauiPersianToolkit into your .NET MAUI application and start building Persian apps.
+Complete guide to installing and using MauiPersianToolkit in your .NET MAUI application.
 
-## 1️⃣ Requirements
+## 1️⃣ Prerequisites
 
-Before installing MauiPersianToolkit, ensure you have:
+Ensure you have:
 
-- **.NET 8.0** or **.NET 9.0** SDK installed on your machine
-- **MAUI workload** installed and configured
-- An existing **MAUI project** (Android, iOS, Windows, or macOS target)
-- **(Recommended)** Visual Studio 2022 (version 17.4 or later) or VS Code
+- **.NET 8.0 or .NET 9.0** SDK installed
+- **MAUI workload** installed
+- A **MAUI project** created (Android, iOS, Windows, macOS)
+- **Visual Studio 2022** (v17.4+) or **VS Code** with .NET extensions
 
-### Verify Your Setup
+### Verify Setup
 
-**Check .NET version:**
 ```bash
-dotnet --version
-```
-
-**Check MAUI workload:**
-```bash
-dotnet workload list
-```
-
-**If MAUI isn't installed:**
-```bash
-dotnet workload install maui
+dotnet --version        # Check .NET version
+dotnet workload list    # Check MAUI workload
+dotnet workload install maui  # Install if needed
 ```
 
 ---
 
 ## 2️⃣ Installation
 
-Choose any of these installation methods:
-
 ### Method 1: dotnet CLI (Recommended)
 ```bash
 dotnet add package MauiPersianToolkit --version 2.0.7
 ```
 
-### Method 2: Visual Studio Package Manager
-1. Open **NuGet Package Manager** (Tools → Manage NuGet Packages for Solution)
-2. Search for **MauiPersianToolkit**
-3. Select version **2.0.7**
-4. Click **Install**
+### Method 2: Visual Studio NuGet Package Manager
+1. Tools → Manage NuGet Packages for Solution
+2. Search "MauiPersianToolkit"
+3. Select version 2.0.7
+4. Click Install
 
 ### Method 3: Package Manager Console
 ```powershell
 Install-Package MauiPersianToolkit -Version 2.0.7
 ```
 
-### Method 4: Edit Project File
-Add to your `.csproj`:
+### Method 4: Edit .csproj File
 ```xml
 <ItemGroup>
     <PackageReference Include="MauiPersianToolkit" Version="2.0.7" />
 </ItemGroup>
 ```
 
-Then restore packages:
+Then restore:
 ```bash
 dotnet restore
 ```
 
 ---
 
-## 3️⃣ Basic Setup
+## 3️⃣ Initialization
 
-### Step 1: Add the Using Statement
+### Step 1: Configure MauiProgram
 
-Add the namespace to use the toolkit:
-```csharp
-using MauiPersianToolkit;
-```
-
-**Option A: Add to individual files**
-```csharp
-// In your code file
-using MauiPersianToolkit;
-
-public partial class MyPage : ContentPage { }
-```
-
-**Option B: Add globally** (Recommended)
-Edit `GlobalUsings.cs`:
-```csharp
-global using MauiPersianToolkit;
-```
-
-Or add to your `.csproj`:
-```xml
-<PropertyGroup>
-    <ImplicitUsings>enable</ImplicitUsings>
-</PropertyGroup>
-```
-
-### Step 2: Optional Initialization
-
-Most features work out-of-the-box, but you can explicitly initialize in your `MauiProgram.cs`:
+Edit `MauiProgram.cs`:
 
 ```csharp
 using MauiPersianToolkit;
+using MauiCommunityToolkit.Extensions;
 
-public static class MauiProgram 
+public static class MauiProgram
 {
     public static MauiApp CreateMauiApp()
     {
@@ -112,199 +73,294 @@ public static class MauiProgram
             .ConfigureFonts(fonts =>
             {
                 fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+                fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
+                fonts.AddFont("IranianSans.ttf", "IranianSans");
+                fonts.AddFont("FontAwesome.ttf", "FontAwesome");
             })
-            .UseMauiCommunityToolkit()
-            .UseMauiPersianToolkit();
+            .UseMauiCommunityToolkit()           // Community Toolkit
+            .UsePersianUIControls();             // Persian Controls
         
         return builder.Build();
-    } 
+    }
 }
 ```
 
-### Step 3: Optional - Configure Persian Fonts
+### Step 2: Register Dialog Service (Optional)
 
-For better Persian typography, add Persian fonts:
-
-1. Create a `Resources/Fonts` folder in your project
-2. Add Persian font files (e.g., `IranSans.ttf`, `Tahoma.ttf`)
-3. Reference in `MauiProgram.cs`:
+For dialog functionality, register the service:
 
 ```csharp
-.ConfigureFonts(fonts => {
-    fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
-    fonts.AddFont("IranSans.ttf", "IranSans");
-    fonts.AddFont("Tahoma.ttf", "Tahoma"); 
-})
+// In MauiProgram.cs, before build.Build()
+builder.Services.AddSingleton<IDialogService, DialogService>();
 ```
 
-4. Use in XAML:
-```xml 
-<Label Text="خوش آمدید" FontFamily="IranSans" FontSize="20" />
+### Step 3: Add Using Statements
+
+In your files:
+```csharp
+using MauiPersianToolkit;
+using MauiPersianToolkit.Services.Calendar;
+using MauiPersianToolkit.Enums;
+using MauiPersianToolkit.Services.Dialog;
+```
+
+Or globally in `GlobalUsings.cs`:
+```csharp
+global using MauiPersianToolkit;
+global using MauiPersianToolkit.Services.Calendar;
+global using MauiPersianToolkit.Enums;
 ```
 
 ---
 
-## 4️⃣ First Example
+## 4️⃣ Basic Usage Examples
 
-Create a simple page to test the installation:
+### Example 1: Persian DatePicker
 
-### Code-Behind (C#):
+**XAML:**
+```xml
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"
+             x:Class="MyApp.MainPage"
+             Title="Persian DatePicker Demo">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+        <Label Text="Select Your Birth Date" FontSize="18" FontAttributes="Bold"/>
+        
+        <persian:DatePicker 
+            PlaceHolder="Select Date" 
+            SelectedPersianDate="{Binding SelectedDate}"
+            CalendarType="Persian"
+            DisplayFormat="yyyy/MM/dd" />
+        
+        <Label Text="{Binding SelectedDate, StringFormat='You selected: {0}'}" 
+               FontSize="16" />
+    </VerticalStackLayout>
+</ContentPage>
+```
+
+**Code-Behind:**
 ```csharp
-using MauiPersianToolkit;
-
-namespace MyMauiApp;
-
-public partial class MainPage : ContentPage 
+public partial class MainPage : ContentPage
 {
     public MainPage()
     {
         InitializeComponent();
-        
-        // Test Persian date conversion
-        var persianDate = DateTime.Now.ToPersianDate();
-        DateLabel.Text = $"Today: {persianDate}";
-        
-        // Test Persian digit conversion
-        var number = 12345.ToPersianDigits();
-        NumberLabel.Text = $"Number: {number}";
-        
-        // Test RTL text detection
-        string text = "سلام";
-        bool isRTL = text.IsRTL();
-        RTLLabel.Text = $"Is RTL: {isRTL}";
-    } 
+        BindingContext = new MainViewModel();
+    }
 }
 ```
 
-### XAML Markup:
-```xml 
-<?xml version="1.0" encoding="utf-8" ?>
-<ContentPage
-    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
-    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    x:Class="MyMauiApp.MainPage"
-    FlowDirection="RTL"
-    Title="Welcome to MauiPersianToolkit">
-    
-    <VerticalStackLayout Spacing="20" Padding="20">
-        <Label x:Name="DateLabel" FontSize="18" FontAttributes="Bold" />
-        <Label x:Name="NumberLabel" FontSize="18" />
-        <Label x:Name="RTLLabel" FontSize="18" />
-    </VerticalStackLayout>
-    
-</ContentPage>
+### Example 2: Multi-Calendar Support
+
+```csharp
+using MauiPersianToolkit;
+using MauiPersianToolkit.Services.Calendar;
+using MauiPersianToolkit.Enums;
+
+public class CalendarDemo
+{
+    public static void DisplayMultipleCalendars()
+    {
+        var today = DateTime.Now;
+        
+        // Using Extension Methods
+        string persian = today.ToPersianDate();              // "1403/05/25"
+        string hijri = today.ToCalendarDate(CalendarType.Hijri);    // "1446/02/21"
+        
+        // Using Calendar Services
+        var persianService = CalendarServiceFactory.GetService(CalendarType.Persian);
+        string monthName = persianService.GetMonthName(5);   // "خرداد"
+        bool isLeap = persianService.IsLeapYear(1403);
+        
+        Debug.WriteLine($"Persian: {persian}");
+        Debug.WriteLine($"Month: {monthName}");
+        Debug.WriteLine($"Is Leap Year: {isLeap}");
+        Debug.WriteLine($"Hijri: {hijri}");
+    }
+}
 ```
 
-### Expected Output:
+### Example 3: Dialog Usage
+
+```csharp
+public partial class DialogDemoPage : ContentPage
+{
+    private readonly IDialogService _dialogService;
+    
+    public DialogDemoPage()
+    {
+        InitializeComponent();
+        _dialogService = ServiceProvider.GetService<IDialogService>();
+    }
+    
+    private async void OnAlertClicked(object sender, EventArgs e)
+    {
+        await _dialogService.Alert("Welcome to MauiPersianToolkit!");
+    }
+    
+    private async void OnConfirmClicked(object sender, EventArgs e)
+    {
+        var config = new ConfirmConfig
+        {
+            Title = "Confirmation",
+            Message = "Do you want to continue?",
+            AcceptText = "Yes",
+            CancelText = "No",
+            OnAction = (result) =>
+            {
+                Debug.WriteLine($"User chose: {(result ? "Yes" : "No")}");
+            }
+        };
+        
+        await _dialogService.Confirm(config);
+    }
+    
+    private async void OnPromptClicked(object sender, EventArgs e)
+    {
+        var config = new PromptConfig
+        {
+            Title = "Enter Name",
+            Message = "What is your name?",
+            Placeholder = "Your name here",
+            AcceptText = "OK",
+            CancelText = "Cancel",
+            OnAction = (result) =>
+            {
+                if (result.IsOk)
+                    Debug.WriteLine($"Entered: {result.Input}");
+            }
+        };
+        
+        await _dialogService.Prompt(config);
+    }
+}
 ```
-Today: ۱۴۰۵/۱۰/۱۳
-Number: ۱۲۳۴۵
-Is RTL: True
+
+### Example 4: TreeView Control
+
+```xml
+<persian:TreeView ItemsSource="{Binding TreeItems}" 
+                  SelectionMode="Multiple"
+                  SelectedItems="{Binding SelectedItems}">
+    <persian:TreeView.ItemTemplate>
+        <DataTemplate>
+            <Label Text="{Binding Name}" />
+        </DataTemplate>
+    </persian:TreeView.ItemTemplate>
+</persian:TreeView>
 ```
 
 ---
 
 ## 5️⃣ Common Use Cases
 
-### Display a Persian Date
+### Persian Date Display
 ```csharp
-var birthday = new DateTime(1990, 5, 15);
-var persianBirthday = birthday.ToPersianDate();
-BirthdayLabel.Text = $"تولد: {persianBirthday}";
+var birthDate = new DateTime(1990, 5, 15);
+var persian = birthDate.ToPersianDate();  // "1369/02/25"
 ```
 
-### Format Currency in Persian
+### Calendar Conversion
 ```csharp
-decimal price = 250000;
-var persianPrice = price.ToString("N0").ToPersianDigits();
-PriceLabel.Text = $"قیمت: {persianPrice} ریال";
+var persianService = CalendarServiceFactory.GetService(CalendarType.Persian);
+var hijriService = CalendarServiceFactory.GetService(CalendarType.Hijri);
+
+var gregorianDate = DateTime.Now;
+var persianDate = persianService.ToCalendarDate(gregorianDate);
+var hijriDate = hijriService.ToCalendarDate(gregorianDate);
 ```
 
-### Create an RTL Form
+### Selection Modes
 ```xml
-<VerticalStackLayout FlowDirection="RTL" Spacing="10" Padding="20">
-    <Label Text="فرم ثبت نام" FontSize="20" FontAttributes="Bold" />
-    <Label Text="نام:" />
-    <Entry Placeholder="نام خود را وارد کنید" />
-    <Label Text="ایمیل:" />
-    <Entry Placeholder="ایمیل خود را وارد کنید" />
-    <Button Text="ثبت نام" Clicked="OnRegisterClicked" />
-</VerticalStackLayout>
+<!-- Single Selection (default) -->
+<persian:DatePicker SelectionMode="Single" />
+
+<!-- Multiple Selection -->
+<persian:DatePicker SelectionMode="Multiple" />
+
+<!-- Range Selection -->
+<persian:DatePicker SelectionMode="Range" />
 ```
 
 ---
 
-## 6️⃣ Next Steps
+## 6️⃣ Customization
 
-Now that you have MauiPersianToolkit installed, explore:
+### Custom Colors
+```xml
+<persian:DatePicker 
+    SelectDayColor="Blue"
+    SelectedDayColor="Red"
+    TodayColor="Green" />
+```
 
-### Learn More
-* [Features Overview](./Features-Overview) → Explore all available features
-* [Examples & Use Cases](./Examples-and-Use-Cases) → See practical examples
-* [Installation & Setup](./Installation-and-Setup) → Detailed configuration guide
+### Custom Fonts
+```xml
+<persian:DatePicker 
+    FontFamily="IranianSans"
+    FontSize="16" />
+```
 
-### Get Help
-* [FAQ](./FAQ) → Common questions and solutions
-* [Feedback & Community](./Feedback-and-Community) → Get support and contribute
-
-### What to Build
-* Persian e-commerce apps with price formatting
-* Appointment/calendar apps with Persian dates
-* Multi-language apps with RTL support
-* Business applications with Persian localization
-* Content management systems for Persian users
-
----
-
-## 🎯 Quick Tips
-
-1. **Use Extension Methods** - Most features extend .NET types:
-   ```csharp
-   int number = 123;
-   string persianNumber = number.ToPersianDigits(); // "۱۲۳"
-   ```
-
-2. **Chain Operations** - Combine methods for powerful results:
-   ```csharp
-   var result = DateTime.Now
-       .ToPersianDate()
-       .ToPersianDigits();
-   ```
-
-3. **RTL in XAML** - Set FlowDirection on layouts:
-   ```xml
-   <ContentPage FlowDirection="RTL">
-   ```
-
-4. **Performance** - All methods are optimized and thread-safe.
-
-5. **No Configuration Needed** - Most features work out-of-the-box!
+### Holiday Configuration
+```xml
+<persian:DatePicker 
+    CanSelectHolidays="False"
+    HighlightHolidays="True" />
+```
 
 ---
 
-## Troubleshooting
+## 7️⃣ Troubleshooting
 
-### Package Not Installing?
-1. Check internet connection
-2. Clear NuGet cache: `dotnet nuget locals all --clear`
-3. Try again: `dotnet add package MauiPersianToolkit`
+### Package Not Installing
+```bash
+dotnet nuget locals all --clear
+dotnet add package MauiPersianToolkit
+```
 
-### Extension Methods Not Available?
-1. Verify `using MauiPersianToolkit;` is added
-2. Rebuild: `dotnet build --force`
-3. Check package in `.csproj` dependencies
+### Controls Not Found
+- Verify `xmlns:persian="clr-namespace:MauiPersianToolkit.Controls;assembly=MauiPersianToolkit"`
+- Check `.UsePersianUIControls()` is called in MauiProgram
 
-### Persian Text Shows as Boxes?
-1. Add a Persian font to your project
-2. Set font in XAML: `FontFamily="IranSans"`
-3. Rebuild the project
+### Persian Text Shows as Boxes
+- Add IranianSans.ttf to your Fonts folder
+- Configure in MauiProgram.cs
+- Set `FontFamily="IranianSans"` in XAML
+
+### Dialog Service Null
+- Ensure `AddSingleton<IDialogService>()` is registered
+- Inject service in constructor
+- Use dependency injection, not direct instantiation
 
 ---
 
-## Related Links
+## 8️⃣ Next Steps
 
-- [Home](./Home) - Project overview
-- [Features Overview](./Features-Overview) - All available features
-- [Examples & Use Cases](./Examples-and-Use-Cases) - Practical examples
-- [Installation & Setup](./Installation-and-Setup) - Detailed setup guide
-- [FAQ](./FAQ) - Common questions and answers
+Now that you're set up:
+
+1. **Explore Features** → Read [Features Overview](./Features-Overview)
+2. **See Examples** → Check [Examples & Use Cases](./Examples-and-Use-Cases)
+3. **Get Help** → Visit [FAQ](./FAQ)
+4. **Contribute** → Join [Feedback and Community](./Feedback-and-Community)
+
+---
+
+## 🎯 Key Points to Remember
+
+✅ Always call `.UsePersianUIControls()` in MauiProgram
+✅ Register dialog service if using dialogs
+✅ Use proper XAML namespace for Persian controls
+✅ Add IranianSans font for proper Persian display
+✅ All controls support data binding and MVVM patterns
+
+---
+
+## 📚 Learn More
+
+- [Features Overview](./Features-Overview) - All features documented
+- [Installation & Setup](./Installation-and-Setup) - Detailed setup
+- [Examples & Use Cases](./Examples-and-Use-Cases) - Real examples
+- [FAQ](./FAQ) - Common questions

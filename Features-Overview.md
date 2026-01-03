@@ -1,322 +1,421 @@
 # ✨ Features Overview
 
-MauiPersianToolkit provides a comprehensive set of features to make building Persian and RTL apps easier. Here's what you can do with this toolkit.
+MauiPersianToolkit v2.0.7 provides comprehensive features for building professional Persian applications. Here's the complete feature set.
 
 ---
 
 ## 🗂️ Feature Categories
 
-### [🗓 Persian Date & Calendar](./Features-Overview#persian-date--calendar)
-Convert dates between Gregorian and Persian calendars with full localization support.
+### [📅 Advanced Multi-Calendar System](./Features-Overview#advanced-multi-calendar-system)
+Support for Persian (Jalali), Gregorian, and Islamic (Hijri) calendars with full bidirectional conversion.
 
-### [🔢 Localization & Digits](./Features-Overview#localization--digits)
-Automatically format numbers, digits, and currency for Persian apps.
+### [🎨 UI Controls Library](./Features-Overview#ui-controls-library)
+10+ production-ready Persian-friendly UI components for creating modern interfaces.
 
-### [↔️ RTL & Text Helpers](./Features-Overview#rtl--text-helpers)
-Simplify text alignment, flow, and RTL-aware layouts in MAUI.
+### [💬 Dialog System](./Features-Overview#dialog-system)
+Comprehensive dialog management with Alert, Confirm, Prompt, and Custom dialog types.
 
-### [🎨 UI Helpers](./Features-Overview#ui-helpers)
-Ready-to-use Persian-friendly UI components for faster development.
+### [🔧 Developer Tools](./Features-Overview#developer-tools)
+Calendar services, converters, extension methods, and font support for rapid development.
 
-### [🔍 Text Validation & Analysis](./Features-Overview#text-validation--analysis)
-Tools to validate and analyze Persian text content.
+### [↔️ RTL & Localization](./Features-Overview#rtl--localization)
+Complete right-to-left support with Persian language and custom font integration.
 
 ---
 
-## Persian Date & Calendar
+## Advanced Multi-Calendar System
 
-Convert between Gregorian and Persian calendars with ease. Perfect for displaying dates, scheduling events, and calendar-based applications.
+The heart of MauiPersianToolkit is its flexible, extensible calendar system supporting multiple calendar types with seamless conversion.
+
+### Supported Calendars:
+- **Persian (Jalali)** - Primary calendar for Persian applications (1403/05/25)
+- **Gregorian** - Standard international calendar (2024/08/16)
+- **Islamic (Hijri)** - Lunar calendar widely used in Islamic countries (1446/02/21)
+
+### Calendar Service Architecture:
+- **Strategy Pattern** - Extensible architecture for adding custom calendars
+- **Calendar Service Factory** - `CalendarServiceFactory.GetService(CalendarType)`
+- **Calendar Validation** - Automatic week alignment, day positioning, and holiday detection
+- **Leap Year Support** - Correct handling of leap years for each calendar system
+- **Holiday Detection** - Built-in holiday and weekend detection
 
 ### Key Methods:
-- `DateTime.ToPersianDate()` - Convert to Persian date string (format: ۱۴۰۵/۱۰/۱۳)
-- `DateTime.ToPersianDateTime()` - Convert to Persian datetime string (format: ۱۴۰۵/۱۰/۱۳ ۱۴:۳۰:۴۵)
-- `string.ToGregorianDate()` - Parse Persian date strings back to Gregorian
-- `DateTime.GetPersianYear()` - Get Persian year as integer
-- `DateTime.GetPersianMonth()` - Get Persian month as integer (1-12)
-- `DateTime.GetPersianDay()` - Get Persian day as integer (1-31)
 
-### Example:
+#### Via Calendar Services:
 ```csharp
-using MauiPersianToolkit;
+using MauiPersianToolkit.Services.Calendar;
+using MauiPersianToolkit.Enums;
 
-var now = DateTime.Now;
-var persianDate = now.ToPersianDate(); // "۱۴۰۵/۱۰/۱۳"
-var persianDateTime = now.ToPersianDateTime(); // "۱۴۰۵/۱۰/۱۳ ۱۴:۳۰:۴۵"
+// Get calendar service
+var persianService = CalendarServiceFactory.GetService(CalendarType.Persian);
+var hijriService = CalendarServiceFactory.GetService(CalendarType.Hijri);
 
-// Get individual components
-int year = now.GetPersianYear();
-int month = now.GetPersianMonth();
-int day = now.GetPersianDay();
+// Date conversion
+string persianDate = persianService.ToCalendarDate(DateTime.Now);      // "1403/05/25"
+DateTime gregorian = persianService.ToGregorianDate("1403/05/25");
 
-Console.WriteLine($"Today: {persianDate}");
-Console.WriteLine($"Full DateTime: {persianDateTime}");
-Console.WriteLine($"Year: {year}, Month: {month}, Day: {day}");
+// Calendar information
+int year = persianService.GetYear(DateTime.Now);
+int month = persianService.GetMonth(DateTime.Now);
+string monthName = persianService.GetMonthName(month);  // "خرداد"
+bool isLeap = persianService.IsLeapYear(1403);
+DayOfWeek lastDay = persianService.GetLastDayOfWeek();  // Friday for Persian
+bool isHoliday = persianService.IsHoliday(DateTime.Now);
 ```
 
-### Supported Locales:
-- Persian (فارسی) - Primary support
-- Supported in .NET 8+ MAUI apps
-- Compatible with all MAUI platforms (Android, iOS, Windows, macOS)
-- Handles Persian leap years correctly
+#### Via Extension Methods (Backward Compatible):
+```csharp
+using MauiPersianToolkit;
+using MauiPersianToolkit.Enums;
+
+DateTime today = DateTime.Now;
+
+// Default to Persian
+string persianDate = today.ToPersianDate();           // "1403/05/25"
+string persianDateTime = today.ToPersianDateTime();   // "1403/05/25 14:30:45"
+
+// Convert to other calendars
+string gregorianDate = today.ToCalendarDate(CalendarType.Gregorian);
+string hijriDate = today.ToCalendarDate(CalendarType.Hijri);
+
+// Parse dates
+var parsed = "1403/05/25".ToDateTime();
+var gregorianParsed = "2024/08/16".ToDateTime(CalendarType.Gregorian);
+
+// Get components
+int persianYear = today.GetPersianYear();
+int persianMonth = today.GetPersianMonth();
+int persianDay = today.GetPersianDay();
+```
 
 ### Use Cases:
-- Birthday and appointment displays
-- Event scheduling applications
-- Invoices and financial documents
-- Historical record-keeping
-- Calendar applications
+- Birthday and appointment displays across calendar systems
+- Financial and business applications with Persian dates
+- International calendar conversions for multi-region apps
+- Islamic calendar-based scheduling and events
+- Hybrid calendar applications supporting user preferences
 
 ---
 
-## Localization & Digits
+## UI Controls Library
 
-Format numbers and digits for Persian applications automatically. Includes support for converting between English and Persian digit systems, and currency formatting.
+10+ professional, customizable UI components designed specifically for Persian applications.
 
-### Key Methods:
-- `int.ToPersianDigits()` - Convert digits to Persian (۰-۹)
-- `double.ToPersianDigits()` - Convert decimal numbers to Persian
-- `string.ToPersianDigits()` - Convert digit strings to Persian
-- `string.ToEnglishDigits()` - Convert Persian digits back to English
-- `string.ToPersianCurrency()` - Format currency strings for Persian display
+### Available Controls:
 
-### Example:
-```csharp
-using MauiPersianToolkit;
+#### Persian DatePicker
+Advanced date selection control with multiple modes:
+- **Selection Modes**: Single, Multiple, or Range selection
+- **Calendar Types**: Support for Persian, Gregorian, and Hijri calendars
+- **Customization**: Colors, fonts, placeholder text, display format
+- **Validation**: Automatic date validation and boundary checking
+- **Holiday Support**: Holiday highlighting and selection control
 
-// Integer conversion
-int number = 12345;
-var persianNumber = number.ToPersianDigits(); // "۱۲۳۴۵"
-
-// Decimal conversion
-double price = 1234.56;
-var persianPrice = price.ToPersianDigits(); // "۱۲۳۴.۵۶"
-
-// String with mixed content
-string text = "Number is 123";
-var updated = text.ToPersianDigits(); // "Number is ۱۲۳"
-
-// Currency formatting
-decimal amount = 1250000;
-var formatted = amount.ToString("N0").ToPersianDigits(); // "۱٬۲۵۰٬۰۰۰"
-
-// Convert back to English
-string persianNum = "۱۲۳";
-var englishNum = persianNum.ToEnglishDigits(); // "123"
-
-Console.WriteLine($"Number: {persianNumber}");
-Console.WriteLine($"Price: {persianPrice}");
-Console.WriteLine($"Text: {updated}");
-Console.WriteLine($"Currency: {formatted} ریال");
-```
-
-### Performance:
-- All methods are optimized for high-frequency operations
-- Safe to use in loops and binding converters
-- Thread-safe for multi-threaded scenarios
-- Minimal memory overhead
-
-### Use Cases:
-- Product pricing in e-commerce apps
-- Financial applications and accounting
-- Invoice and receipt generation
-- User input display and validation
-- Dashboard and analytics displays
-
----
-
-## RTL & Text Helpers
-
-Simplify handling of Right-to-Left text and layouts. MAUI's built-in `FlowDirection` property works seamlessly with Persian text.
-
-### Key Methods:
-- `string.IsRTL()` - Check if text contains RTL characters
-- `string.ToRTLString()` - Prepare string for RTL display
-- `string.ReverseForRTL()` - Reverse text for RTL rendering
-- `FlowDirection.RTL` - MAUI binding support for RTL layouts
-- RTL-aware text measurement and layout helpers
-
-### Example:
-```csharp
-using MauiPersianToolkit;
-
-// Check if text is RTL
-string persianText = "سلام";
-bool isRTL = persianText.IsRTL(); // true
-
-string englishText = "Hello";
-bool isEnglishRTL = englishText.IsRTL(); // false
-
-// Prepare for RTL display
-var rtlString = persianText.ToRTLString(); // Adds RTL markers if needed
-
-// Use in mixed content
-string mixed = "Welcome خوش آمدید";
-bool hasBothDirections = mixed.IsRTL(); // true (contains RTL chars)
-```
-
-### XAML Integration:
 ```xml
-<!-- Simple RTL layout -->
-<VerticalStackLayout FlowDirection="RTL">
-    <Label Text="نام:" />
-    <Entry Placeholder="نام شما را وارد کنید" />
-</VerticalStackLayout>
+<!-- Single Selection -->
+<persian:DatePicker 
+    PlaceHolder="Select Date" 
+    SelectedPersianDate="{Binding SelectedDate}"
+    CalendarType="Persian"
+    DisplayFormat="yyyy/MM/dd"
+    SelectDayColor="Blue" />
 
-<!-- Mixed RTL and LTR content -->
-<HorizontalStackLayout FlowDirection="RTL">
-    <Label Text=":" />
-    <Label Text="John Doe" FlowDirection="LTR" />
-</HorizontalStackLayout>
+<!-- Multiple Selection -->
+<persian:DatePicker 
+    SelectionMode="Multiple"
+    SelectedDates="{Binding SelectedDates}"
+    CalendarType="Persian" />
 
-<!-- Complete RTL page -->
-<ContentPage FlowDirection="RTL">
-    <!-- Page content here -->
-</ContentPage>
+<!-- Range Selection -->
+<persian:DatePicker 
+    SelectionMode="Range"
+    StartDate="{Binding StartDate}"
+    EndDate="{Binding EndDate}"
+    CanSelectHolidays="False" />
 ```
 
-### Use Cases:
-- Right-to-left application layouts
-- Persian text in mixed-language apps
-- Proper text alignment in RTL mode
-- Navigation and menu systems
-- Form design and input handling
+#### TreeView
+Hierarchical data display with advanced selection:
+- **Selection Modes**: None, Single, or Multiple selection
+- **Hierarchy Support**: Parent-child relationships with expand/collapse
+- **Customizable Appearance**: Icons, colors, and text styling
+- **Performance Optimized**: Handles large datasets efficiently
+
+```xml
+<persian:TreeView ItemsSource="{Binding TreeItems}" 
+                  SelectionMode="Multiple"
+                  SelectedItems="{Binding SelectedItems}" />
+```
+
+#### TabView
+Customizable tab control for organizing content:
+- **Multiple Tabs**: Dynamic tab management
+- **Custom Content**: Any content type per tab
+- **Styling**: Background colors, text colors, fonts
+- **RTL Support**: Proper right-to-left tab ordering
+
+```xml
+<persian:TabView>
+    <persian:TabItem Title="Tab 1">
+        <Label Text="Content 1" />
+    </persian:TabItem>
+    <persian:TabItem Title="Tab 2">
+        <Label Text="Content 2" />
+    </persian:TabItem>
+</persian:TabView>
+```
+
+#### Other Controls:
+- **SlideButton** - Confirmation action with slide gesture
+- **Picker** - Single/Multiple selection dropdown
+- **EntryView** - Enhanced entry with Persian support
+- **Editor** - Multi-line text editor with RTL support
+- **Expander** - Expandable/collapsible container
+- **CheckBox** - Custom styled checkbox
+- **Button** - Persian-optimized button
+- **CircleImage** - Circular image display
+
+### Control Features:
+- All controls support **data binding** and MVVM patterns
+- Full **RTL support** for Persian language
+- **Customizable styling** through properties and styles
+- **Validation support** for form controls
+- **Performance optimized** for smooth scrolling and interactions
 
 ---
 
-## UI Helpers
+## Dialog System
 
-Ready-to-use Persian-friendly UI components and helpers for faster development.
+Comprehensive dialog management for user interaction and notifications.
 
-### Available Components:
-- `PersianLabel` - Label with automatic digit and RTL formatting
-- `PersianEntry` - Entry field with Persian input support
-- `PersianButton` - Button with RTL text support
-- `PersianDatePicker` - Custom date picker with Persian calendar
-- Layout helpers for RTL-aware designs
+### Dialog Types:
 
-### Example:
+#### Alert Dialog
+Simple message notification:
+
 ```csharp
-using MauiPersianToolkit;
+var dialogService = ServiceProvider.GetService<IDialogService>();
+await dialogService.Alert("This is an alert message");
+```
 
-// In XAML:
-// <PersianLabel Text="خوش آمدید" FontSize="24" />
-// <PersianEntry Placeholder="نام را وارد کنید" />
-// <PersianButton Text="ارسال" Clicked="OnSubmit" />
+#### Confirm Dialog
+User confirmation with Yes/No options:
 
-// In Code-Behind:
-public partial class MyPage : ContentPage
+```csharp
+var config = new ConfirmConfig
 {
-    public MyPage()
+    Title = "Confirm Action",
+    Message = "Are you sure?",
+    AcceptText = "Yes",
+    CancelText = "No",
+    OnAction = (result) =>
     {
-        InitializeComponent();
-        
-        var label = new PersianLabel 
-        { 
-            Text = "خوش آمدید", 
-            FontSize = 24 
-        };
-        
-        var entry = new PersianEntry 
-        { 
-            Placeholder = "نام را وارد کنید" 
-        };
+        if (result)
+            Debug.WriteLine("User confirmed");
+        else
+            Debug.WriteLine("User cancelled");
     }
+};
+
+await _dialogService.Confirm(config);
+```
+
+#### Prompt Dialog
+Capture user text input:
+
+```csharp
+var config = new PromptConfig
+{
+    Title = "Enter Name",
+    Message = "Please enter your name:",
+    Placeholder = "Name",
+    AcceptText = "OK",
+    CancelText = "Cancel",
+    OnAction = (result) =>
+    {
+        if (result.IsOk)
+            Debug.WriteLine($"User entered: {result.Input}");
+    }
+};
+
+await _dialogService.Prompt(config);
+```
+
+#### Custom Dialog
+Fully customizable dialog with any content:
+
+```csharp
+var customContent = new StackLayout
+{
+    Children =
+    {
+        new Label { Text = "Custom Form" },
+        new persian:EntryView { Placeholder = "Name" },
+        new persian:DatePicker { Placeholder = "Birth Date" },
+        new Button { Text = "Submit" }
+    }
+};
+
+var config = new CustomDialogConfig
+{
+    Title = "Registration",
+    Content = customContent,
+    AcceptText = "Register",
+    CancelText = "Cancel"
+};
+
+await _dialogService.CustomDialog(config);
+```
+
+### Dialog Features:
+- **Configuration-based** - Define dialogs via config objects
+- **Async/Await** - Full async support for modern C# code
+- **Callbacks** - Handle user actions with callback functions
+- **Styling** - Customize appearance through properties
+- **Modal** - Blocks interaction with background
+
+---
+
+## Developer Tools
+
+Essential tools for rapid development and integration.
+
+### Converters:
+- **PersianDateConverter** - Convert DateTime to Persian date strings in XAML
+- **PersianDateTimeConverter** - Full datetime conversion with time components
+- **CalendarConverter** - Convert between calendar types
+- **Custom Converters** - Framework for creating custom converters
+
+### Extension Methods:
+```csharp
+// Date manipulation
+DateTime tomorrow = DateTime.Now.AddPersianDays(1);
+DateTime nextMonth = DateTime.Now.AddPersianMonths(1);
+DateTime nextYear = DateTime.Now.AddPersianYears(1);
+
+// Calendar operations
+bool same = date1.IsSamePersianDate(date2);
+int diff = date1.DaysBetween(date2);
+string formatted = date1.ToPersianDateString("yyyy/MM/dd");
+```
+
+### Calendar Services:
+- **Factory Pattern** - Get services via `CalendarServiceFactory`
+- **Strategy Pattern** - Extensible architecture for custom calendars
+- **Service Interface** - `ICalendarService` for implementation
+
+### Font Support:
+- **IranianSans Font** - Professional Persian typography
+- **FontAwesome** - Icon font support
+- **Custom Fonts** - Easy integration of custom font files
+
+### Configuration:
+```csharp
+// In MauiProgram.cs
+public static MauiApp CreateMauiApp()
+{
+    var builder = MauiApp.CreateBuilder();
+    builder
+        .UseMauiApp<App>()
+        .ConfigureFonts(fonts =>
+        {
+            fonts.AddFont("OpenSans-Regular.ttf", "OpenSansRegular");
+            fonts.AddFont("IranianSans.ttf", "IranianSans");
+            fonts.AddFont("FontAwesome.ttf", "FontAwesome");
+        })
+        .UseMauiCommunityToolkit()
+        .UsePersianUIControls();  // Initialize Persian controls
+    
+    return builder.Build();
 }
 ```
 
-### Styling:
-All UI helpers support standard MAUI styling and can be customized:
-
-```xml
-<Style TargetType="PersianLabel" x:Key="HeaderStyle">
-    <Setter Property="FontSize" Value="24" />
-    <Setter Property="TextColor" Value="#2c3e50" />
-    <Setter Property="FontFamily" Value="IranSans" />
-    <Setter Property="FontAttributes" Value="Bold" />
-</Style>
-
-<Style TargetType="PersianEntry" x:Key="FormEntryStyle">
-    <Setter Property="FontFamily" Value="IranSans" />
-    <Setter Property="FontSize" Value="14" />
-    <Setter Property="TextColor" Value="#333" />
-    <Setter Property="PlaceholderColor" Value="#999" />
-</Style>
-```
-
-### Features:
-- Automatic RTL text direction
-- Built-in Persian digit formatting
-- Persian-friendly default styling
-- Full MAUI binding support
-- Customizable fonts and colors
-
-### Use Cases:
-- Persian form inputs
-- User interface localization
-- Dashboard and display pages
-- Data entry applications
-- Persian-first app development
-
 ---
 
-## Text Validation & Analysis
+## RTL & Localization
 
-Tools for validating and analyzing Persian text content in your applications.
+Complete right-to-left support and Persian language integration.
 
-### Key Methods:
-- Text validation for Persian characters
-- RTL/LTR content detection
-- Character analysis and statistics
-- Persian text processing helpers
+### Features:
+- **Native RTL Support** - Built into all controls
+- **Automatic Text Direction** - Detects and applies RTL automatically
+- **Persian Typography** - Proper character rendering and ligatures
+- **Mixed Content** - Handle mixed Persian/English text seamlessly
+- **Custom Fonts** - Support for Persian-specific fonts
 
-### Use Cases:
-- Input validation in forms
-- Text content analysis
-- Language detection
-- Character set validation
+### XAML Integration:
+```xml
+<!-- RTL Page -->
+<ContentPage FlowDirection="RTL">
+    <!-- All content flows right-to-left -->
+</ContentPage>
+
+<!-- Mixed Content -->
+<HorizontalStackLayout FlowDirection="RTL">
+    <Label Text="Name:" />
+    <Label Text="John Doe" FlowDirection="LTR" />
+</HorizontalStackLayout>
+```
+
+### Extension Methods:
+```csharp
+string text = "سلام";
+bool isRTL = text.IsRTL();
+string rtlMarked = text.ToRTLString();
+```
 
 ---
 
 ## 📊 Feature Comparison
 
-| Feature | Availability | Ease of Use | Customization | Performance |
-|---------|--------------|------------|---------------|------------|
-| Persian Date Conversion | ✅ Full | ⭐⭐⭐⭐⭐ | Medium | Optimized |
-| Digit Localization | ✅ Full | ⭐⭐⭐⭐⭐ | Low | Optimized |
-| RTL Text Helpers | ✅ Full | ⭐⭐⭐⭐ | High | Optimized |
-| UI Components | ✅ Full | ⭐⭐⭐⭐ | High | Optimized |
-| Text Validation | ✅ Full | ⭐⭐⭐⭐ | Medium | Optimized |
+| Feature | Availability | Maturity | Platform Support |
+|---------|--------------|----------|------------------|
+| Persian Calendar | ✅ Full | ✅ Production | All |
+| Gregorian Calendar | ✅ Full | ✅ Production | All |
+| Hijri Calendar | ✅ Full | ✅ Production | All |
+| DatePicker Control | ✅ Full | ✅ Production | All |
+| TreeView Control | ✅ Full | ✅ Production | All |
+| TabView Control | ✅ Full | ✅ Production | All |
+| Dialog System | ✅ Full | ✅ Production | All |
+| RTL Support | ✅ Full | ✅ Production | All |
+| 10+ UI Controls | ✅ Full | ✅ Production | All |
+| Calendar Services | ✅ Full | ✅ Production | All |
 
 ---
 
 ## 🎯 Quick Tips
 
-1. **Extension Methods** - Most features are extension methods, so you can chain them:
+1. **Calendar Service Factory** - Use factory pattern for extensibility:
    ```csharp
-   var result = DateTime.Now.ToPersianDate().ToPersianDigits();
+   var service = CalendarServiceFactory.GetService(CalendarType.Persian);
    ```
 
-2. **XAML Binding** - Use binding converters for automatic formatting:
+2. **Dialog Service Dependency** - Inject dialog service in constructors:
+   ```csharp
+   public MyPage(IDialogService dialogService) { }
+   ```
+
+3. **Extension Methods** - Convenient shorthand for common operations:
+   ```csharp
+   string persianDate = DateTime.Now.ToPersianDate();
+   ```
+
+4. **Control Customization** - All properties are bindable:
    ```xml
-   <Label Text="{Binding Price, StringFormat='{0:C}'}" />
+   <persian:DatePicker SelectDayColor="{Binding DayColor}" />
    ```
 
-3. **Performance** - All methods are optimized for performance. Safe to use in loops and lists.
-
-4. **Thread-Safe** - All toolkit methods are thread-safe for multi-threaded scenarios.
-
-5. **Chaining** - Combine multiple operations for powerful results:
-   ```csharp
-   var formatted = DateTime.Now
-       .ToPersianDate()
-       .ToPersianDigits();
+5. **Selection Modes** - DatePicker supports Single, Multiple, and Range:
+   ```xml
+   <persian:DatePicker SelectionMode="Range" />
    ```
 
 ---
 
 ## 📖 Learn More
 
-- [Getting Started](./Getting-Started) - Installation and basic setup
-- [Examples & Use Cases](./Examples-and-Use-Cases) - Practical examples
-- [FAQ](./FAQ) - Common questions and answers
-- [Installation & Setup](./Installation-and-Setup) - Detailed setup guide
+- [Getting Started](./Getting-Started) - Quick start guide
+- [Examples & Use Cases](./Examples-and-Use-Cases) - Real-world examples
+- [FAQ](./FAQ) - Common questions
+- [Installation & Setup](./Installation-and-Setup) - Detailed setup
+- [GitHub Repository](https://github.com/RezaShaban/MauiPersianToolkit) - Source code

@@ -1,113 +1,145 @@
-# MauiPersianToolkit Wiki Navigation
+# MauiPersianToolkit Wiki - Complete Documentation
 
-Complete documentation guide for MauiPersianToolkit - Persian & RTL support for .NET MAUI.
+Comprehensive documentation for MauiPersianToolkit v2.0.7 - Professional Persian & RTL library for .NET MAUI.
 
 ## 🏠 Home
 
-- [Home](Home) - Project overview and key capabilities
+- [Home](Home) - Project overview and capabilities
 
 ## 🚀 Getting Started
 
-- [Getting Started](Getting-Started) - Quick start guide
-- [Installation & Setup](Installation-and-Setup) - Detailed installation and configuration
+- [Getting Started](Getting-Started) - Installation and quick start
+- [Installation & Setup](Installation-and-Setup) - Detailed setup guide
 
 ## ✨ Features & Capabilities
 
 - [Features Overview](Features-Overview) - Complete feature documentation
-  - [Persian Date & Calendar](Features-Overview#persian-date--calendar)
-  - [Localization & Digits](Features-Overview#localization--digits)
-  - [RTL & Text Helpers](Features-Overview#rtl--text-helpers)
-  - [UI Helpers](Features-Overview#ui-helpers)
-  - [Text Validation & Analysis](Features-Overview#text-validation--analysis)
+  - [Advanced Multi-Calendar System](Features-Overview#advanced-multi-calendar-system)
+  - [UI Controls Library](Features-Overview#ui-controls-library)
+  - [Dialog System](Features-Overview#dialog-system)
+  - [Developer Tools](Features-Overview#developer-tools)
+  - [RTL & Localization](Features-Overview#rtl--localization)
 
 ## 🧪 Examples & Usage
 
-- [Examples & Use Cases](Examples-and-Use-Cases) - Practical real-world examples
+- [Examples & Use Cases](Examples-and-Use-Cases) - Real-world examples
   - [Persian Date Display](Examples-and-Use-Cases#persian-date-display)
-  - [Number and Currency Formatting](Examples-and-Use-Cases#number-and-currency-formatting)
-  - [RTL Layout Design](Examples-and-Use-Cases#rtl-layout-design)
-  - [Persian Input Forms](Examples-and-Use-Cases#persian-input-forms)
-  - [Invoice and Report Generation](Examples-and-Use-Cases#invoice-and-report-generation)
-  - [E-commerce Product Display](Examples-and-Use-Cases#e-commerce-product-display)
-  - [Calendar Application](Examples-and-Use-Cases#calendar-application)
+  - [Multi-Calendar Conversion](Examples-and-Use-Cases#multi-calendar-conversion)
+  - [DatePicker Implementation](Examples-and-Use-Cases#datepicker-implementation)
+  - [TreeView & TabView Usage](Examples-and-Use-Cases#treeview--tabview-usage)
+  - [Dialog System Usage](Examples-and-Use-Cases#dialog-system-usage)
+  - [Form Design with Controls](Examples-and-Use-Cases#form-design-with-controls)
+  - [E-commerce Applications](Examples-and-Use-Cases#e-commerce-applications)
 
 ## ❓ FAQ & Support
 
-- [FAQ](FAQ) - Frequently asked questions and troubleshooting
-- [Feedback & Community](Feedback-and-Community) - Community involvement and support
+- [FAQ](FAQ) - Questions and solutions
+- [Feedback & Community](Feedback-and-Community) - Community and contributions
 
-## 🧩 Roadmap & Planning
+## 🧩 Roadmap & Future
 
-- [Roadmap](Roadmap) - Future features and development timeline
+- [Roadmap](Roadmap) - Future developments
 
 ---
 
 ## 📚 Quick Reference
 
+### Feature Categories
+
+| Feature | Purpose | Status |
+|---------|---------|--------|
+| **Multi-Calendar System** | Persian, Gregorian, Hijri conversions | ✅ Production |
+| **DatePicker Control** | Advanced date selection (Single/Multiple/Range) | ✅ Production |
+| **10+ UI Controls** | Complete component library | ✅ Production |
+| **Dialog System** | Alert, Confirm, Prompt, Custom dialogs | ✅ Production |
+| **Calendar Services** | Strategy pattern calendar architecture | ✅ Production |
+| **Extension Methods** | Convenient date manipulation shortcuts | ✅ Production |
+
 ### Common Tasks
 
 | Task | Resource |
 |------|----------|
-| Install the toolkit | [Installation & Setup](Installation-and-Setup) |
-| Convert Persian dates | [Examples - Date Display](Examples-and-Use-Cases#persian-date-display) |
-| Format Persian numbers | [Examples - Number Formatting](Examples-and-Use-Cases#number-and-currency-formatting) |
-| Create RTL layouts | [Examples - RTL Design](Examples-and-Use-Cases#rtl-layout-design) |
-| Build Persian forms | [Examples - Input Forms](Examples-and-Use-Cases#persian-input-forms) |
-| Report troubleshooting | [FAQ](FAQ) |
+| Install toolkit | [Getting Started](Getting-Started) |
+| Display Persian dates | [Examples - Date Display](Examples-and-Use-Cases#persian-date-display) |
+| Convert between calendars | [Examples - Calendar Conversion](Examples-and-Use-Cases#multi-calendar-conversion) |
+| Create date picker | [Examples - DatePicker](Examples-and-Use-Cases#datepicker-implementation) |
+| Use dialogs | [Examples - Dialogs](Examples-and-Use-Cases#dialog-system-usage) |
+| Design forms | [Examples - Forms](Examples-and-Use-Cases#form-design-with-controls) |
+| Get help | [FAQ](FAQ) |
 
-### External Links
+### External Resources
 
 | Link | Purpose |
 |------|---------|
-| [GitHub Repository](https://github.com/RezaShaban/MauiPersianToolkit) | Main source code repository |
-| [NuGet Package](https://www.nuget.org/packages/MauiPersianToolkit/) | Package downloads and version history |
-| [GitHub Issues](https://github.com/RezaShaban/MauiPersianToolkit/issues) | Bug reports and issue tracking |
-| [GitHub Discussions](https://github.com/RezaShaban/MauiPersianToolkit/discussions) | Feature requests and community discussions |
+| [GitHub Repository](https://github.com/RezaShaban/MauiPersianToolkit) | Source code |
+| [NuGet Package](https://www.nuget.org/packages/MauiPersianToolkit/) | Package download |
+| [GitHub Issues](https://github.com/RezaShaban/MauiPersianToolkit/issues) | Bug reports |
+| [GitHub Discussions](https://github.com/RezaShaban/MauiPersianToolkit/discussions) | Q&A |
 
 ---
 
-## 📖 Documentation Structure
+## 📖 Documentation Map
 
 ```
-📖 MauiPersianToolkit Wiki
-├── 🏠 Home - Start here!
+📚 MauiPersianToolkit Wiki
+├── 🏠 Home - Overview
 ├── 🚀 Getting Started
-│   ├── Installation & Setup
-│   └── Quick examples
+│   ├── Installation
+│   └── Quick Start
 ├── ✨ Features
-│   ├── Persian Dates
-│   ├── Digit Formatting
-│   ├── RTL Support
-│   ├── UI Components
-│   └── Text Validation
+│   ├── Multi-Calendar System
+│   ├── 10+ UI Controls
+│   ├── Dialog System
+│   ├── Calendar Services
+│   └── Developer Tools
 ├── 🧪 Examples
-│   ├── Date operations
-│   ├── Currency/Numbers
-│   ├── Forms & Input
-│   ├── Layouts
-│   ├── Invoices
-│   ├── E-commerce
-│   └── Calendars
-├── ❓ FAQ & Help
+│   ├── Date Operations
+│   ├── Calendar Conversion
+│   ├── DatePicker Usage
+│   ├── Control Library
+│   ├── Dialog Management
+│   ├── Form Design
+│   └── Real Applications
+├── ❓ FAQ
 ├── 💬 Community
 └── 🧩 Roadmap
 ```
 
 ---
 
-## 🎯 Getting Help
+## 🎯 Help & Support
 
-1. **Quick Answer?** → Check [FAQ](FAQ)
-2. **How to use feature?** → See [Examples & Use Cases](Examples-and-Use-Cases)
-3. **Installation issue?** → Read [Installation & Setup](Installation-and-Setup)
+### Finding Answers
+
+1. **Quick Question?** → Check [FAQ](FAQ)
+2. **How to use feature?** → See [Examples](Examples-and-Use-Cases)
+3. **Setup Problem?** → Read [Getting Started](Getting-Started)
 4. **Want to contribute?** → Visit [Feedback & Community](Feedback-and-Community)
-5. **Not in FAQ?** → Create issue on [GitHub Issues](https://github.com/RezaShaban/MauiPersianToolkit/issues)
+5. **Bug or feature request?** → [GitHub Issues](https://github.com/RezaShaban/MauiPersianToolkit/issues)
+
+### Version Information
+
+- **Current Version**: 2.0.7
+- **Framework**: .NET MAUI 8.0+
+- **Unit Tests**: 20+ with full coverage
+- **Platforms**: Windows, iOS, Android, macOS
 
 ---
 
-## 💡 Tips
+## 💡 Tips for Using This Wiki
 
-- **Bookmark the [Home](Home) page** for quick reference
-- **Search [FAQ](FAQ)** before asking questions
-- **Check [Examples](Examples-and-Use-Cases)** for common patterns
-- **Visit [Feedback & Community](Feedback-and-Community)** to get involved
+- 📌 Bookmark [Home](Home) for quick reference
+- 🔍 Use search for specific features
+- 📋 Check [Examples](Examples-and-Use-Cases) for your use case
+- ❓ Review [FAQ](FAQ) before asking questions
+- 🤝 Contribute to [Community](Feedback-and-Community)
+
+---
+
+## 🚀 Getting Started (Quick Links)
+
+- ⭐ New to toolkit? Start with [Home](Home)
+- 📦 Ready to install? Go to [Getting Started](Getting-Started)
+- 🎯 Want features? Check [Features Overview](Features-Overview)
+- 📚 Need examples? See [Examples & Use Cases](Examples-and-Use-Cases)
+- ❓ Have questions? Visit [FAQ](FAQ)
